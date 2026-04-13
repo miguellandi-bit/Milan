@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Milan Service's | Tecnología y Electrónica</title>
+  <meta name="description" content="Compra productos electrónicos al mejor precio en Milan Service's. Smartphones, laptops, accesorios y más con garantía y envío rápido." />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #141414;
+      --card: #1b1b1b;
+      --text: #ffffff;
+      --muted: #d9d9d9;
+      --primary: #ff1f1f;
+      --primary-2: #b30000;
+      --accent: #ff3b3b;
+      --white: #ffffff;
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #3a0000 0%, #150000 25%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(8, 8, 8, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 31, 31, 0.45);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--white);
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid rgba(255, 31, 31, 0.6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff3b3b;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 78px 0 52px;
+    }
+
+    .notice {
+      background: linear-gradient(135deg, #ff1f1f, #b30000);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 31, 31, 0.45);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(179, 0, 0, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(255, 31, 31, 0.2), rgba(0, 0, 0, 0.7));
+      border: 1px solid rgba(255, 31, 31, 0.35);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      color: var(--muted);
+    }
+
+    .hero-card li {
+      margin-bottom: 8px;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .products {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .see-more-wrap {
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 31, 31, 0.28);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      border-color: rgba(255, 31, 31, 0.65);
+    }
+
+    .card h4 {
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      display: inline-block;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .features {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .feature {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid rgba(255, 31, 31, 0.25);
+    }
+
+    .feature h4 {
+      margin-bottom: 8px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .testimonials {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    blockquote {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px;
+      color: var(--muted);
+    }
+
+    .cta {
+      background: linear-gradient(130deg, #2d0000, #0f0f0f);
+      border: 1px solid rgba(255, 31, 31, 0.4);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #25d366;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      z-index: 50;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-2px);
+      transition: transform 0.2s ease;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 31, 31, 0.35);
+      padding: 24px 0 30px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 950px) {
+      .hero-wrap,
+      .products,
+      .features,
+      .testimonials {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .hero-wrap,
+      .products,
+      .features,
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+
+      .nav a {
+        margin-left: 12px;
+        font-size: 0.88rem;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-logo" aria-label="Iniciales de Milan Service's">ML</span>
+        <div>Milan <span>Service's</span></div>
+      </div>
+      <nav>
+        <a href="catalogo.html">Catalogo</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <div class="notice">Ingeniero de Milan Service's: soporte y mantenimiento de equipos en Machala</div>
+          <span class="tag">Tecnologia premium al mejor precio</span>
+          <h1>Tu tienda confiable de productos electronicos</h1>
+          <p>
+            En Milan Service's encuentras smartphones, laptops, audio y accesorios
+            con garantia oficial, asesoramiento personalizado y envios rapidos.
+          </p>
+          <div class="btns">
+            <a class="btn btn-secondary" href="#contacto">Solicitar cotizacion</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h3>Ofertas destacadas</h3>
+          <ul>
+            <li>• 15% de descuento en laptops seleccionadas</li>
+            <li>• Entrega express en 24 horas</li>
+            <li>• Hasta 12 cuotas sin interes</li>
+            <li>• Garantia y soporte tecnico local</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="productos">
+      <div class="container">
+        <h2 class="section-title">Productos mas vendidos</h2>
+        <p class="section-sub">Equipos con alto rendimiento para trabajo, estudio y entretenimiento.</p>
+        <div class="grid products">
+          <article class="card">
+            <h4>Smartphone Pro X</h4>
+            <p>Pantalla AMOLED, camara 108MP y bateria de larga duracion.</p>
+            <span class="price">$699</span><br />
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20comprar%20el%20Smartphone%20Pro%20X%20de%20Milan%20Service%27s.">Comprar ahora</a>
+          </article>
+          <article class="card">
+            <h4>Laptop Ultra 14"</h4>
+            <p>Procesador de ultima generacion, SSD rapido y diseno liviano.</p>
+            <span class="price">$949</span><br />
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20comprar%20la%20Laptop%20Ultra%2014%22%20de%20Milan%20Service%27s.">Comprar ahora</a>
+          </article>
+          <article class="card">
+            <h4>Audifonos NoiseFree</h4>
+            <p>Cancelacion activa de ruido y autonomia de hasta 30 horas.</p>
+            <span class="price">$129</span><br />
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20comprar%20los%20Audifonos%20NoiseFree%20de%20Milan%20Service%27s.">Comprar ahora</a>
+          </article>
+          <article class="card">
+            <h4>Smartwatch Active+</h4>
+            <p>Monitoreo de salud, GPS integrado y resistencia al agua.</p>
+            <span class="price">$189</span><br />
+            <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20comprar%20el%20Smartwatch%20Active%2B%20de%20Milan%20Service%27s.">Comprar ahora</a>
+          </article>
+        </div>
+        <div class="see-more-wrap">
+          <a class="btn btn-secondary" href="catalogo.html">Ver mas productos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <h2 class="section-title">Por que elegir Milan Service's</h2>
+        <p class="section-sub">Ofrecemos una experiencia de compra segura y profesional.</p>
+        <div class="grid features">
+          <div class="feature">
+            <h4>Garantia real</h4>
+            <p>Todos nuestros productos incluyen garantia y soporte postventa.</p>
+          </div>
+          <div class="feature">
+            <h4>Asesoria experta</h4>
+            <p>Te ayudamos a elegir el equipo ideal segun tu presupuesto y necesidad.</p>
+          </div>
+          <div class="feature">
+            <h4>Entrega rapida</h4>
+            <p>Despachos agiles y seguimiento en tiempo real de tu pedido.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h3>Listo para renovar tu tecnologia?</h3>
+            <p>Escribenos y recibe una cotizacion personalizada hoy mismo.</p>
+          </div>
+          <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20asesoria%20sobre%20productos%20electronicos%20de%20Milan%20Service%27s.">Contactar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Milan Service's. Todos los derechos reservados.
+    </div>
+  </footer>
+  <a class="whatsapp-float" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20me%20interesa%20comprar%20productos%20de%20Milan%20Service%27s.">WhatsApp</a>
+</body>
+</html>

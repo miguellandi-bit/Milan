@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogo Completo | Milan Service's</title>
+  <meta name="description" content="Catalogo completo de productos electronicos de Milan Service's." />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #141414;
+      --card: #1b1b1b;
+      --text: #ffffff;
+      --muted: #d9d9d9;
+      --primary: #ff1f1f;
+      --primary-2: #b30000;
+      --accent: #ff3b3b;
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #3a0000 0%, #150000 25%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(8, 8, 8, 0.94);
+      border-bottom: 1px solid rgba(255, 31, 31, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .nav {
+      padding: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 31, 31, 0.6);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand span { color: var(--primary); }
+
+    .btn {
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(179, 0, 0, 0.35);
+    }
+
+    .hero {
+      padding: 40px 0 24px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 8px;
+    }
+
+    .hero p { color: var(--muted); }
+
+    .catalogo {
+      padding: 10px 0 48px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 31, 31, 0.28);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card:hover {
+      border-color: rgba(255, 31, 31, 0.65);
+      transform: translateY(-3px);
+      transition: 0.2s ease;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #2a2a2a, #111111);
+      color: #bbbbbb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body { padding: 14px; }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      min-height: 58px;
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 31, 31, 0.35);
+      padding: 20px 0 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-logo">ML</span>
+        <div>Milan <span>Service's</span></div>
+      </div>
+      <a class="btn btn-primary" href="intex.html">Volver al inicio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Catalogo completo de productos</h1>
+        <p>Explora mas opciones en tecnologia. Para comprar, escribe directo al WhatsApp del ingeniero.</p>
+      </div>
+    </section>
+
+    <section class="catalogo">
+      <div class="container">
+        <div class="grid">
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Smartphone Pro X</h3><p>Pantalla AMOLED, 8GB RAM, almacenamiento 256GB y camara de 108MP.</p><span class="price">$699</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20del%20Smartphone%20Pro%20X.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Smartphone Lite A5</h3><p>Equipo economico con bateria de larga duracion y doble camara.</p><span class="price">$249</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20del%20Smartphone%20Lite%20A5.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Laptop Ultra 14"</h3><p>Procesador de ultima generacion, SSD 512GB y diseno ultraligero.</p><span class="price">$949</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20de%20la%20Laptop%20Ultra%2014.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Laptop Business 15"</h3><p>Ideal para oficina, multitarea fluida y bateria de alto rendimiento.</p><span class="price">$789</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20de%20la%20Laptop%20Business%2015.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Audifonos NoiseFree</h3><p>Cancelacion activa de ruido, conectividad Bluetooth y hasta 30h.</p><span class="price">$129</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20de%20los%20Audifonos%20NoiseFree.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Parlante SoundMax</h3><p>Audio potente, resistente a salpicaduras y bateria recargable.</p><span class="price">$89</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20del%20Parlante%20SoundMax.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Smartwatch Active+</h3><p>Seguimiento deportivo, monitor cardiaco y GPS integrado.</p><span class="price">$189</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20del%20Smartwatch%20Active%2B.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Tablet Study 10"</h3><p>Perfecta para clases y entretenimiento con pantalla Full HD.</p><span class="price">$299</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20de%20la%20Tablet%20Study%2010.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Camara WiFi Home</h3><p>Vigilancia 24/7, vision nocturna y acceso remoto desde app.</p><span class="price">$79</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20de%20la%20Camara%20WiFi%20Home.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Router Turbo AX</h3><p>WiFi de alta velocidad para hogares y pequeñas oficinas.</p><span class="price">$115</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20del%20Router%20Turbo%20AX.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Combo Teclado + Mouse</h3><p>Diseno ergonomico y conexion inalambrica estable para trabajo.</p><span class="price">$45</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20del%20Combo%20Teclado%20Mouse.">Consultar</a></div></article>
+          <article class="card"><div class="img-placeholder">Imagen producto</div><div class="card-body"><h3>Disco SSD 1TB</h3><p>Almacenamiento rapido para mejorar rendimiento de tu PC.</p><span class="price">$109</span><br /><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/593985561361?text=Hola%20Ingeniero%2C%20quiero%20informacion%20del%20Disco%20SSD%201TB.">Consultar</a></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 Milan Service's. Todos los derechos reservados.</div>
+  </footer>
+</body>
+</html>
